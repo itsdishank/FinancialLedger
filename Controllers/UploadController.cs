@@ -72,7 +72,7 @@ namespace FinancialLedger.Api.Controllers
                 BatchId = batch.Id,
                 RawTransactionReference = dto.TransactionReference,
                 RawAmount = dto.Amount,
-                RawDate = dto.TransactionDate
+                RawDate = dto.TransactionDate.ToUniversalTime()
             }).ToList();
 
             // 6. Bulk Insert the Records
